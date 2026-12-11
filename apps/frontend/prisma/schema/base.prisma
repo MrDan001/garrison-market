@@ -66,6 +66,7 @@ model User {
   affiliateId                 Int?
   affiliateReferredAt         DateTime?
   currentSessionToken         String?
+  mobileSessions              MobileSession[]
   lastActivityAt              DateTime?
   sentAdminBroadcasts         AdminBroadcast[]     @relation("AdminBroadcastSender")
   sentAdminMessages           AdminMessage[]       @relation("AdminMessageSender")

@@ -1,0 +1,38 @@
+{
+  "expo": {
+    "name": "Garrison Market",
+    "slug": "garrison-market",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "scheme": "garrisonmarket",
+    "icon": "./assets/icon.png",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.mifitech.garrisonmarket"
+    },
+    "android": {
+      "package": "com.mifitech.garrisonmarket",
+      "adaptiveIcon": {
+        "backgroundColor": "#101B18",
+        "foregroundImage": "./assets/android-icon-foreground.png"
+      }
+    },
+    "plugins": [
+      "expo-secure-store",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 200,
+          "resizeMode": "contain",
+          "backgroundColor": "#101B18"
+        }
+      ]
+    ],
+    "extra": {
+      "apiBaseUrl": "https://www.gmstock.co"
+    },
+    "owner": "mifitech-team"
+  }
+}

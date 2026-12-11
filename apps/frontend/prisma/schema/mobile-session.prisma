@@ -1,0 +1,14 @@
+model MobileSession {
+  id          String   @id @default(cuid())
+  userId      Int
+  tokenHash   String   @unique
+  deviceName  String?
+  createdAt   DateTime @default(now())
+  lastUsedAt  DateTime @default(now())
+  expiresAt   DateTime
+  revokedAt   DateTime?
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, expiresAt])
+  @@index([expiresAt])
+}
