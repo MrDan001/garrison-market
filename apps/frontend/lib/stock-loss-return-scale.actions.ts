@@ -94,8 +94,8 @@ export async function recordScaleStockReturnAction(
     return { success: false, error: err?.message || "Your trial or subscription has ended." };
   }
 
-  const batchId = parseInt(formData.get("batchId") as string, 10);
-  const quantity = parseFloat(formData.get("quantity") as string);
+  const batchId = Number(formData.get("batchId"));
+  const quantity = Number(formData.get("quantity"));
   const supplierName = (formData.get("supplierName") as string) || null;
   const reason = (formData.get("reason") as string) || null;
   const refundAmountRaw = String(formData.get("refundAmount") ?? "").trim();
