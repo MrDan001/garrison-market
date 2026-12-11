@@ -72,8 +72,7 @@ export async function recordStockLossAction(
         note,
         recordedById: session.id,
       },
-    }),
-  ]
+    });
     return true;
   });
 
@@ -145,8 +144,7 @@ export async function recordStockReturnAction(
         note,
         recordedById: session.id,
       },
-    }),
-  ]
+    });
     return true;
   });
 
