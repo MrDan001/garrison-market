@@ -17,6 +17,47 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  sync-dependencies:
+    name: Sync audited lockfile for this PR
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'improvements/full-product-readiness'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Check out the PR branch
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ github.event.pull_request.head.repo.full_name }}
+          ref: ${{ github.event.pull_request.head.ref }}
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24.x
+          cache: npm
+          cache-dependency-path: apps/frontend/package-lock.json
+
+      - name: Resolve dependencies and apply safe fixes
+        working-directory: apps/frontend
+        env:
+          DIRECT_URL: postgresql://lockfile:lockfile@127.0.0.1:5432/lockfile
+        run: |
+          npm install --no-audit --no-fund
+          npm audit fix
+          npm audit
+
+      - name: Commit the updated lockfile
+        env:
+          PR_BRANCH: ${{ github.event.pull_request.head.ref }}
+        run: |
+          if ! git diff --quiet -- apps/frontend/package.json apps/frontend/package-lock.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add apps/frontend/package.json apps/frontend/package-lock.json
+            git commit -m "chore: sync audited dependency lockfile"
+            git push origin "HEAD:${PR_BRANCH}"
+          fi
+
   quality:
     name: Lint, typecheck, test, build
     runs-on: ubuntu-latest
