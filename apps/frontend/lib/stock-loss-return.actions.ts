@@ -46,16 +46,22 @@ export async function recordStockLossAction(
     return { success: false, error: `Only ${batch.remainingQty} left in this batch.` };
   }
 
-  await prisma.$transaction([
-    prisma.stockBatch.updateMany({
+  const updated = await prisma.$transaction(async (tx) => {
+    const batchUpdate = await tx.stockBatch.updateMany({
       where: { id: batch.id, remainingQty: batch.remainingQty },
       data: { remainingQty: { decrement: quantity } },
-    }),
-    prisma.inventory.update({
+    });
+
+    // A concurrent sale, loss or return may have changed this batch after
+    // the initial read. Abort before touching inventory or writing a ledger row.
+    if (batchUpdate.count !== 1) return false;
+
+    await tx.inventory.update({
       where: { id: batch.inventoryId },
       data: { quantity: { decrement: quantity } },
-    }),
-    prisma.stockLoss.create({
+    });
+
+    await tx.stockLoss.create({
       data: {
         inventoryId: batch.inventoryId,
         stockBatchId: batch.id,
@@ -67,7 +73,13 @@ export async function recordStockLossAction(
         recordedById: session.id,
       },
     }),
-  ]);
+  ]
+    return true;
+  });
+
+  if (!updated) {
+    return { success: false, error: "This batch changed while you were recording the adjustment. Refresh and try again." };
+  }
 
   revalidatePath("/owner/inventory");
   return { success: true };
@@ -105,16 +117,22 @@ export async function recordStockReturnAction(
     return { success: false, error: `Only ${batch.remainingQty} left in this batch.` };
   }
 
-  await prisma.$transaction([
-    prisma.stockBatch.updateMany({
+  const updated = await prisma.$transaction(async (tx) => {
+    const batchUpdate = await tx.stockBatch.updateMany({
       where: { id: batch.id, remainingQty: batch.remainingQty },
       data: { remainingQty: { decrement: quantity } },
-    }),
-    prisma.inventory.update({
+    });
+
+    // A concurrent sale, loss or return may have changed this batch after
+    // the initial read. Abort before touching inventory or writing a ledger row.
+    if (batchUpdate.count !== 1) return false;
+
+    await tx.inventory.update({
       where: { id: batch.inventoryId },
       data: { quantity: { decrement: quantity } },
-    }),
-    prisma.stockReturn.create({
+    });
+
+    await tx.stockReturn.create({
       data: {
         inventoryId: batch.inventoryId,
         stockBatchId: batch.id,
@@ -128,7 +146,13 @@ export async function recordStockReturnAction(
         recordedById: session.id,
       },
     }),
-  ]);
+  ]
+    return true;
+  });
+
+  if (!updated) {
+    return { success: false, error: "This batch changed while you were recording the adjustment. Refresh and try again." };
+  }
 
   revalidatePath("/owner/inventory");
   return { success: true };
