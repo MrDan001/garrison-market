@@ -271,19 +271,19 @@ export default function HomeClient({ registrationOpen }: { registrationOpen: boo
 
   return (
     <div
-      className={`${display.variable} ${body.variable} ${mono.variable} min-h-screen bg-[var(--bg-app)] text-[var(--text-primary)] overflow-x-hidden relative perspective-container`}
+      className={`${display.variable} ${body.variable} ${mono.variable} min-h-screen bg-[var(--bg-app)] text-[var(--text-primary)] overflow-x-hidden relative gm-home-redesign`}
       style={{ fontFamily: "var(--font-body)" }}
     >
       {/* Ambient background glows */}
-      <div className="absolute inset-0 pointer-events-none z-0">
+      <div className="absolute inset-0 pointer-events-none z-0" aria-hidden="true">
         <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-red-900/10 rounded-full blur-[120px] mix-blend-screen" />
         <div className="absolute top-[40%] right-10 w-[600px] h-[600px] bg-indigo-950/20 rounded-full blur-[140px] mix-blend-screen" />
         <div className="absolute bottom-[10%] left-10 w-[500px] h-[500px] bg-red-950/10 rounded-full blur-[130px] mix-blend-screen" />
-        <div className="absolute inset-0 bg-[linear-gradient(rgba(18,16,16,0)_50%,rgba(0,0,0,0.25)_50%),linear-gradient(90deg,rgba(255,0,0,0.06),rgba(0,255,0,0.02),rgba(0,0,255,0.06))] bg-[length:100%_4px,3px_100%] opacity-30" />
+        
       </div>
 
       {/* Ticker */}
-      <div className="bg-[#E55345] text-[#0A0F1D] overflow-hidden whitespace-nowrap py-2 relative z-40 border-b border-[var(--border-subtle)]/20 shadow-[0_4px_20px_rgba(229,83,69,0.2)]">
+      <div className="bg-[#E55345] text-[#0A0F1D] overflow-hidden whitespace-nowrap py-2.5 relative z-40">
         <div className="inline-flex animate-[scroll_18s_linear_infinite] hover:[animation-play-state:paused]">
           {[...tickerItems, ...tickerItems, ...tickerItems].map((item, i) => (
             <span key={i} className="mx-6 text-xs font-black tracking-widest uppercase flex items-center gap-2" style={{ fontFamily: "var(--font-mono)" }}>
@@ -294,8 +294,8 @@ export default function HomeClient({ registrationOpen }: { registrationOpen: boo
       </div>
 
       {/* Navbar */}
-      <nav className="sticky top-0 w-full z-50 border-b border-[var(--border-subtle)]/10 bg-[var(--bg-app)]/80 backdrop-blur-md">
-        <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+      <nav className="sticky top-0 w-full z-50 border-b border-white/10 bg-[#0D1527]/95 backdrop-blur-xl">
+        <div className="max-w-7xl mx-auto px-6 h-[76px] flex items-center justify-between">
           <div className="flex items-center gap-2 group cursor-pointer">
             <div className="h-8 w-8 rounded-sm bg-[#F1EEE3] flex items-center justify-center transition-all duration-300 group-hover:bg-[#E55345] group-hover:rotate-12 group-hover:scale-110">
               <span className="text-[#0D1527] font-extrabold text-sm group-hover:text-[var(--text-primary)]" style={{ fontFamily: "var(--font-display)" }}>G</span>
@@ -541,90 +541,111 @@ export default function HomeClient({ registrationOpen }: { registrationOpen: boo
       </aside>
 
       {/* Main Content */}
-      <main className="px-6 max-w-6xl mx-auto relative z-10">
+      <main className="px-6 max-w-7xl mx-auto relative z-10">
         
-        {/* Section 1: Hero */}
-        <ScrollUnfurl>
-          {(active) => (
-            <section className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center py-16 sm:py-28">
-              <div>
-                <div
-                  className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#E55345] mb-6 bg-[#E55345]/10 px-3 py-1 rounded-sm border border-[#E55345]/30"
-                  style={{ fontFamily: "var(--font-mono)" }}
-                >
-                  <Zap size={14} /> For business owners and the teams behind them
-                </div>
-                <h1
-                  className="text-[2.8rem] sm:text-[4rem] lg:text-[4.6rem] leading-[0.9] font-black text-[var(--text-primary)] mb-8 tracking-tight uppercase"
-                  style={{ fontFamily: "var(--font-display)" }}
-                >
-                  RUN YOUR <br />BUSINESS <span className="text-[#E55345] relative inline-block hover-glitch shadow-[#E55345]/10">WITH CLARITY.</span>
-                </h1>
-                <p className="text-[var(--text-primary)]/70 text-lg max-w-md mb-10 leading-relaxed font-medium">
-                  <Typewriter 
-                    text="Garrison Market brings inventory, sales, staff, expenses and customer activity into one connected workspace — helping owners stay in control and teams know what needs to get done." 
-                    active={active} 
-                    speed={12}
-                  />
-                </p>
-                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
-                  <Link
-                    href={ctaHref()}
-                    className="inline-flex items-center justify-center gap-3 bg-[#E55345] text-[#F1EEE3] hover:bg-[#c94337] px-8 py-5 rounded-none font-bold uppercase tracking-wider hover:translate-x-1 hover:-translate-y-1 hover:shadow-[-5px_5px_0px_0px_rgba(241,238,227,0.9)] transition-all duration-300 w-full sm:w-auto text-sm"
-                  >
-                    {ctaLabel("Start Free Trial")} <ArrowUpRight size={18} />
-                  </Link>
-                  <Link href="/login" className="text-sm font-bold text-[var(--text-primary)] underline underline-offset-8 decoration-2 decoration-[#E55345]/50 hover:decoration-[#E55345] hover:text-[var(--text-primary)] transition text-center sm:text-left py-2">
-                    I already have an account
-                  </Link>
-                </div>
-                <p className="mt-4 text-xs font-semibold text-[var(--text-primary)]/50 uppercase tracking-wider">
-                  14-day free trial · Plans for different business sizes · No card required
-                </p>
-              </div>
+        {/* Section 1: Redesigned hero */}
+        <section className="relative grid lg:grid-cols-[1.02fr_0.98fr] gap-12 xl:gap-20 items-center py-16 sm:py-24 lg:py-28">
+          <div className="relative z-10 max-w-2xl">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#E55345]/30 bg-[#E55345]/10 px-4 py-2 text-[11px] font-bold uppercase tracking-[0.16em] text-[#F17A6E] mb-7">
+              <span className="h-2 w-2 rounded-full bg-[#E55345]" />
+              Business operations, brought together
+            </div>
+            <h1 className="text-[3.15rem] sm:text-[4.5rem] lg:text-[5.15rem] leading-[0.98] font-bold text-[var(--text-primary)] mb-7 tracking-[-0.045em]" style={{ fontFamily: "var(--font-display)" }}>
+              Run your business.
+              <span className="block text-[#E55345]">Know your numbers.</span>
+            </h1>
+            <p className="text-[var(--text-primary)]/70 text-base sm:text-lg max-w-xl mb-9 leading-8">
+              Keep inventory, sales, staff activity, expenses and customer records connected. Garrison Market gives owners a clearer view of the business and gives teams one place to do the work.
+            </p>
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+              <Link href={ctaHref()} className="inline-flex items-center justify-center gap-3 bg-[#E55345] text-white hover:bg-[#cf493e] px-7 py-4 rounded-md font-bold transition-all duration-200 shadow-[0_12px_30px_rgba(229,83,69,0.22)]">
+                {ctaLabel("Get started")} <ArrowUpRight size={18} />
+              </Link>
+              <Link href="/solutions" className="inline-flex items-center justify-center gap-2 border border-[var(--border-subtle)]/25 bg-white/[0.03] text-[var(--text-primary)] px-7 py-4 rounded-md font-semibold hover:border-[#E55345]/60 transition-colors">
+                Explore business solutions
+              </Link>
+            </div>
+            <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-medium text-[var(--text-primary)]/50">
+              <span className="inline-flex items-center gap-2"><Check size={14} className="text-emerald-400" /> Owner and staff accounts</span>
+              <span className="inline-flex items-center gap-2"><Check size={14} className="text-emerald-400" /> Multiple locations on eligible plans</span>
+              <span className="inline-flex items-center gap-2"><Check size={14} className="text-emerald-400" /> Works on phone and desktop</span>
+            </div>
+          </div>
 
-              {/* Signature Live Receipt Widget */}
-              <div className="relative mx-auto max-w-sm w-full">
-                <div className="absolute -inset-1 bg-gradient-to-r from-[#E55345]/30 to-[#4f46e5]/30 rounded-lg blur-md opacity-75 animate-pulse" />
-                <div className="relative bg-[var(--bg-surface)] rounded-sm shadow-[0_20px_60px_-15px_rgba(0,0,0,0.8)] px-6 pt-6 pb-8 border border-[var(--border-subtle)]/15">
-                  <div className="text-center mb-4 pb-4 border-b border-dashed border-[var(--border-subtle)]/20">
-                    <p className="text-xs tracking-[0.3em] font-extrabold text-[#E55345]" style={{ fontFamily: "var(--font-mono)" }}>
-                      LIVE ACTIVITY STREAM
-                    </p>
+          <div className="relative w-full max-w-[620px] mx-auto lg:ml-auto">
+            <div className="absolute -inset-5 rounded-[2rem] bg-gradient-to-br from-[#E55345]/20 via-transparent to-indigo-500/10 blur-2xl" />
+            <div className="relative rounded-2xl border border-white/10 bg-[#111a2c] shadow-[0_32px_90px_rgba(0,0,0,0.42)] overflow-hidden">
+              <div className="flex items-center justify-between gap-4 px-5 sm:px-7 py-5 border-b border-white/10">
+                <div>
+                  <p className="text-sm font-bold text-white">Business overview</p>
+                  <p className="text-[11px] text-white/45 mt-1">Illustrative workspace · Example data</p>
+                </div>
+                <span className="inline-flex items-center gap-2 rounded-full bg-emerald-400/10 border border-emerald-400/20 px-3 py-1.5 text-[10px] font-semibold text-emerald-300">
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" /> Workspace preview
+                </span>
+              </div>
+              <div className="p-5 sm:p-7 space-y-5">
+                <div className="grid grid-cols-3 gap-3">
+                  <div className="rounded-xl bg-white/[0.045] border border-white/[0.07] p-3 sm:p-4">
+                    <p className="text-[10px] sm:text-xs text-white/45 mb-2">Stock items</p>
+                    <p className="text-xl sm:text-2xl font-bold text-white">248</p>
+                    <p className="text-[10px] text-emerald-300 mt-1">Example count</p>
                   </div>
-                  <div className="space-y-3.5">
-                    {receiptLines.map((line, i) => (
-                      <p
-                        key={i}
-                        className={`text-xs leading-relaxed opacity-0 animate-[fadeIn_0.5s_ease-out_forwards] ${
-                          line.warn ? "text-[#E55345] font-bold tracking-wide" : line.muted ? "text-[var(--text-primary)]/40" : "text-[var(--text-primary)]/80"
-                    }`}
-                        style={{ fontFamily: "var(--font-mono)", animationDelay: `${i * 0.25 + 0.1}s` }}
-                      >
-                        {line.text}
-                      </p>
-                    ))}
+                  <div className="rounded-xl bg-white/[0.045] border border-white/[0.07] p-3 sm:p-4">
+                    <p className="text-[10px] sm:text-xs text-white/45 mb-2">Sales today</p>
+                    <p className="text-xl sm:text-2xl font-bold text-white">23</p>
+                    <p className="text-[10px] text-white/35 mt-1">Sample orders</p>
                   </div>
-                  <div className="mt-6 pt-4 border-t border-dashed border-[var(--border-subtle)]/20 flex justify-between px-1">
-                    {Array.from({ length: 26 }).map((_, i) => (
-                      <div key={i} className="w-[2px] h-6 bg-[#F1EEE3]/40" style={{ opacity: i % 3 === 0 ? 1 : 0.2 }} />
+                  <div className="rounded-xl bg-white/[0.045] border border-white/[0.07] p-3 sm:p-4">
+                    <p className="text-[10px] sm:text-xs text-white/45 mb-2">To restock</p>
+                    <p className="text-xl sm:text-2xl font-bold text-[#F3A16F]">3</p>
+                    <p className="text-[10px] text-white/35 mt-1">Needs attention</p>
+                  </div>
+                </div>
+                <div className="rounded-xl bg-white/[0.035] border border-white/[0.07] p-4 sm:p-5">
+                  <div className="flex items-center justify-between mb-5">
+                    <div>
+                      <p className="text-sm font-semibold text-white">Inventory health</p>
+                      <p className="text-[11px] text-white/40 mt-1">Sample stock status</p>
+                    </div>
+                    <Boxes size={18} className="text-[#E55345]" />
+                  </div>
+                  <div className="space-y-4">
+                    {[
+                      { name: "Long-grain rice", detail: "248 units", width: "82%", tone: "bg-emerald-400" },
+                      { name: "Cooking oil", detail: "Restock soon", width: "38%", tone: "bg-amber-400" },
+                      { name: "Bottled water", detail: "Out of stock", width: "8%", tone: "bg-[#E55345]" },
+                    ].map((item) => (
+                      <div key={item.name}>
+                        <div className="flex justify-between gap-3 text-xs mb-2">
+                          <span className="text-white/80 font-medium">{item.name}</span>
+                          <span className="text-white/45">{item.detail}</span>
+                        </div>
+                        <div className="h-1.5 rounded-full bg-white/10 overflow-hidden">
+                          <div className={`h-full rounded-full ${item.tone}`} style={{ width: item.width }} />
+                        </div>
+                      </div>
                     ))}
                   </div>
                 </div>
-                <div
-                  className="h-4 -mt-1 relative z-10"
-                  style={{
-                    backgroundImage:
-                      "linear-gradient(135deg, transparent 8px, #11192E 8px), linear-gradient(-135deg, transparent 8px, #11192E 8px)",
-                    backgroundPosition: "0 0, 0 0",
-                    backgroundSize: "16px 16px, 16px 16px",
-                    backgroundRepeat: "repeat-x, repeat-x",
-                  }}
-                />
+                <div className="grid sm:grid-cols-2 gap-3">
+                  <div className="rounded-xl border border-white/[0.07] bg-white/[0.035] p-4 flex items-center gap-3">
+                    <div className="h-9 w-9 rounded-lg bg-[#E55345]/15 text-[#F17A6E] flex items-center justify-center"><Users size={17} /></div>
+                    <div><p className="text-xs text-white/80 font-semibold">Team access</p><p className="text-[10px] text-white/40 mt-1">Role-based accounts</p></div>
+                  </div>
+                  <div className="rounded-xl border border-white/[0.07] bg-white/[0.035] p-4 flex items-center gap-3">
+                    <div className="h-9 w-9 rounded-lg bg-emerald-400/10 text-emerald-300 flex items-center justify-center"><ClipboardList size={17} /></div>
+                    <div><p className="text-xs text-white/80 font-semibold">Business records</p><p className="text-[10px] text-white/40 mt-1">Sales, costs and balances</p></div>
+                  </div>
+                </div>
               </div>
-            </section>
-          )}
-        </ScrollUnfurl>
+              <div className="border-t border-white/10 px-5 sm:px-7 py-3 flex items-center justify-between text-[10px] text-white/35">
+                <span>Designed for day-to-day operations</span>
+                <span>Garrison Market</span>
+              </div>
+            </div>
+          </div>
+        </section>
 
         {/* Section 2: Agitation */}
         <ScrollUnfurl>
