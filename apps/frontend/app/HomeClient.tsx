@@ -35,10 +35,10 @@ const body = Inter({ subsets: ["latin"], variable: "--font-body" });
 const mono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-mono" });
 
 const receiptLines = [
-  { text: "GARRISON MARKET — WORKSPACE", muted: true },
-  { text: "PRODUCTS ............... 248 ACTIVE", muted: false },
+  { text: "GARRISON MARKET — SAMPLE WORKSPACE", muted: true },
+  { text: "STOCK ITEMS ............ 248 EXAMPLE", muted: false },
   { text: "RESTOCK ALERT .......... 3 ITEMS", warn: true },
-  { text: "NEW SALE ............... ORDER #0231", muted: false },
+  { text: "SAMPLE SALE ............ ORDER #0231", muted: false },
   { text: "EXPENSE LOGGED ......... SUPPLIES", muted: false },
   { text: "TEAM REPORT ............ SUBMITTED", muted: false },
 ];
@@ -72,9 +72,9 @@ const deepFeatures = [
     title: "Know what you have, where it is, and when to restock",
     desc: "Organize products, categories, quantities and pricing in one inventory. Track stock by item or supported measurement, review stock activity, and set low-stock thresholds so your team can act before products run out.",
     mock: [
-      { label: "Product A", value: "248 units", tone: "ok" },
-      { label: "Product B", value: "RESTOCK SOON", tone: "warn" },
-      { label: "Product C", value: "OUT OF STOCK", tone: "danger" },
+      { label: "Long-grain rice", value: "248 units", tone: "ok" },
+      { label: "Cooking oil", value: "RESTOCK SOON", tone: "warn" },
+      { label: "Bottled water", value: "OUT OF STOCK", tone: "danger" },
     ],
   },
   {
@@ -94,9 +94,9 @@ const deepFeatures = [
     title: "Give people the access they need to do their work",
     desc: "Create individual staff accounts, manage access, review activity and receive staff reports. Keep day-to-day work moving without sharing the owner's account with the whole team.",
     mock: [
-      { label: "Team member 01", value: "ACTIVE", tone: "ok" },
-      { label: "Team member 02", value: "ACTIVE", tone: "ok" },
-      { label: "Team member 03", value: "ACCESS PAUSED", tone: "danger" },
+      { label: "Store supervisor", value: "ACTIVE", tone: "ok" },
+      { label: "Sales associate", value: "ACTIVE", tone: "ok" },
+      { label: "Cashier", value: "ACCESS PAUSED", tone: "danger" },
     ],
   },
   {
@@ -706,6 +706,14 @@ export default function HomeClient({ registrationOpen }: { registrationOpen: boo
                   
                   <div className="bg-[var(--bg-surface)] border border-[var(--border-subtle)]/10 rounded-none p-6 shadow-2xl relative overflow-hidden group hover:border-[#E55345]/30 transition-all duration-300">
                     <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-[#E55345]/40 to-transparent animate-[scroll_4s_linear_infinite]" />
+                    <div className="mb-4 flex items-center justify-between gap-3 border-b border-[var(--border-subtle)]/10 pb-3">
+                      <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--text-primary)]/45" style={{ fontFamily: "var(--font-mono)" }}>
+                        Illustrative workspace preview
+                      </span>
+                      <span className="text-[9px] font-bold uppercase tracking-wider text-[#E55345]">
+                        Example data
+                      </span>
+                    </div>
                     <div className="space-y-3.5">
                       {f.mock.map((row) => (
                         <div
