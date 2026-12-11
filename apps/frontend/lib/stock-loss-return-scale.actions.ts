@@ -26,13 +26,13 @@ export async function recordScaleStockLossAction(
     return { success: false, error: err?.message || "Your trial or subscription has ended." };
   }
 
-  const batchId = parseInt(formData.get("batchId") as string, 10);
-  const quantity = parseFloat(formData.get("quantity") as string);
+  const batchId = Number(formData.get("batchId"));
+  const quantity = Number(formData.get("quantity"));
   const reasonRaw = (formData.get("reason") as string) || "Other";
   const reason = (LOSS_REASONS as readonly string[]).includes(reasonRaw) ? reasonRaw : "Other";
   const note = (formData.get("note") as string) || null;
 
-  if (isNaN(batchId) || isNaN(quantity) || quantity <= 0) {
+  if (!Number.isSafeInteger(batchId) || batchId <= 0 || !Number.isFinite(quantity) || quantity <= 0) {
     return { success: false, error: "Enter a valid quantity." };
   }
 
@@ -44,16 +44,22 @@ export async function recordScaleStockLossAction(
     return { success: false, error: `Only ${Number(batch.remainingQty)} left in this batch.` };
   }
 
-  await prisma.$transaction([
-    prisma.scaleStockBatch.updateMany({
+  const updated = await prisma.$transaction(async (tx) => {
+    const batchUpdate = await tx.scaleStockBatch.updateMany({
       where: { id: batch.id, remainingQty: batch.remainingQty },
       data: { remainingQty: { decrement: quantity } },
-    }),
-    prisma.scaleInventory.update({
+    });
+
+    // A concurrent sale, loss or return may have changed this batch after
+    // the initial read. Abort before touching inventory or writing a ledger row.
+    if (batchUpdate.count !== 1) return false;
+
+    await tx.scaleInventory.update({
       where: { id: batch.scaleInventoryId },
       data: { quantity: { decrement: quantity } },
-    }),
-    prisma.scaleStockLoss.create({
+    });
+
+    await tx.scaleStockLoss.create({
       data: {
         scaleInventoryId: batch.scaleInventoryId,
         scaleStockBatchId: batch.id,
@@ -64,8 +70,13 @@ export async function recordScaleStockLossAction(
         note,
         recordedById: session.id,
       },
-    }),
-  ]);
+    });
+    return true;
+  });
+
+  if (!updated) {
+    return { success: false, error: "This batch changed while you were recording the adjustment. Refresh and try again." };
+  }
 
   revalidatePath("/owner/inventory");
   return { success: true };
@@ -83,12 +94,15 @@ export async function recordScaleStockReturnAction(
     return { success: false, error: err?.message || "Your trial or subscription has ended." };
   }
 
-  const batchId = parseInt(formData.get("batchId") as string, 10);
-  const quantity = parseFloat(formData.get("quantity") as string);
+  const batchId = Number(formData.get("batchId"));
+  const quantity = Number(formData.get("quantity"));
   const supplierName = (formData.get("supplierName") as string) || null;
   const reason = (formData.get("reason") as string) || null;
-  const refundAmountRaw = formData.get("refundAmount") as string;
-  const refundAmount = refundAmountRaw ? parseFloat(refundAmountRaw) : null;
+  const refundAmountRaw = String(formData.get("refundAmount") ?? "").trim();
+  const refundAmount = refundAmountRaw ? Number(refundAmountRaw) : null;
+  if (refundAmount !== null && (!Number.isFinite(refundAmount) || refundAmount < 0)) {
+    return { success: false, error: "Enter a valid refund amount." };
+  }
   const note = (formData.get("note") as string) || null;
 
   if (isNaN(batchId) || isNaN(quantity) || quantity <= 0) {
@@ -103,16 +117,22 @@ export async function recordScaleStockReturnAction(
     return { success: false, error: `Only ${Number(batch.remainingQty)} left in this batch.` };
   }
 
-  await prisma.$transaction([
-    prisma.scaleStockBatch.updateMany({
+  const updated = await prisma.$transaction(async (tx) => {
+    const batchUpdate = await tx.scaleStockBatch.updateMany({
       where: { id: batch.id, remainingQty: batch.remainingQty },
       data: { remainingQty: { decrement: quantity } },
-    }),
-    prisma.scaleInventory.update({
+    });
+
+    // A concurrent sale, loss or return may have changed this batch after
+    // the initial read. Abort before touching inventory or writing a ledger row.
+    if (batchUpdate.count !== 1) return false;
+
+    await tx.scaleInventory.update({
       where: { id: batch.scaleInventoryId },
       data: { quantity: { decrement: quantity } },
-    }),
-    prisma.scaleStockReturn.create({
+    });
+
+    await tx.scaleStockReturn.create({
       data: {
         scaleInventoryId: batch.scaleInventoryId,
         scaleStockBatchId: batch.id,
@@ -121,12 +141,17 @@ export async function recordScaleStockReturnAction(
         quantity,
         supplierName,
         reason,
-        refundAmount: refundAmount != null && !isNaN(refundAmount) ? refundAmount : undefined,
+        refundAmount: refundAmount ?? undefined,
         note,
         recordedById: session.id,
       },
-    }),
-  ]);
+    });
+    return true;
+  });
+
+  if (!updated) {
+    return { success: false, error: "This batch changed while you were recording the adjustment. Refresh and try again." };
+  }
 
   revalidatePath("/owner/inventory");
   return { success: true };

@@ -11,6 +11,9 @@ import type { SandboxFile } from "./dev-assistant-file-utils";
  * is a photo of the code that was generated actually running, not a
  * guess at what it might look like.
  *
+ * This integration uses the SDK 2.x daytona.v0 namespace to retain the
+ * v0 sandbox/process/filesystem API used by the existing screenshot flow.
+ *
  * HONESTY NOTE (same caveat as dev-assistant-sandbox.ts, more so here —
  * this pipeline has more moving parts): untested against a live Daytona
  * sandbox — no network access to Daytona's API in this environment.
@@ -85,7 +88,7 @@ export type ScreenshotOutcome =
 // sandbox running (and billing) after this function ends.
 export async function captureAppScreenshot(files: SandboxFile[]): Promise<ScreenshotOutcome> {
   const daytona = new Daytona({ apiKey: process.env.DAYTONA_API_KEY });
-  const sandbox = await daytona.create();
+  const sandbox = await daytona.v0.create();
   const root = "/home/daytona/project";
   let log = "";
 

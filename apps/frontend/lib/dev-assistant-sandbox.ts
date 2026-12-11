@@ -18,8 +18,9 @@ export type { SandboxFile };
  *
  * SETUP: requires DAYTONA_API_KEY in your environment (replaces
  * E2B_API_KEY — remove that one, it's no longer used anywhere).
- * Package: @daytona/sdk (note: the older @daytonaio/sdk name was
- * renamed to this — same API, just don't install the old name).
+ * Package: @daytona/sdk 2.x. This integration intentionally uses the
+ * daytona.v0 namespace to retain the v0 sandbox/process/filesystem API;
+ * the newer v2 sandbox API is a separate interface and is not used here.
  *
  * HONESTY NOTE (same caveat as the E2B version had): I do not have
  * network access to Daytona's API or a live API key in this environment,
@@ -86,7 +87,7 @@ export type SandboxRunOutcome = {
 // run never keeps billing after this function ends.
 export async function runFilesInSandbox(files: SandboxFile[]): Promise<SandboxRunOutcome> {
   const daytona = new Daytona({ apiKey: process.env.DAYTONA_API_KEY });
-  const sandbox = await daytona.create();
+  const sandbox = await daytona.v0.create();
   const root = "/home/daytona/project";
   let log = "";
 

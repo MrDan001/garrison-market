@@ -25,7 +25,6 @@ import {
   TrendingDown,
   ChevronDown,
   Crown,
-  Mail,
   Menu,
   ShieldCheck,
   Handshake,
@@ -36,10 +35,10 @@ const body = Inter({ subsets: ["latin"], variable: "--font-body" });
 const mono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-mono" });
 
 const receiptLines = [
-  { text: "GARRISON MARKET — WORKSPACE", muted: true },
-  { text: "PRODUCTS ............... 248 ACTIVE", muted: false },
+  { text: "GARRISON MARKET — SAMPLE WORKSPACE", muted: true },
+  { text: "STOCK ITEMS ............ 248 EXAMPLE", muted: false },
   { text: "RESTOCK ALERT .......... 3 ITEMS", warn: true },
-  { text: "NEW SALE ............... ORDER #0231", muted: false },
+  { text: "SAMPLE SALE ............ ORDER #0231", muted: false },
   { text: "EXPENSE LOGGED ......... SUPPLIES", muted: false },
   { text: "TEAM REPORT ............ SUBMITTED", muted: false },
 ];
@@ -73,9 +72,9 @@ const deepFeatures = [
     title: "Know what you have, where it is, and when to restock",
     desc: "Organize products, categories, quantities and pricing in one inventory. Track stock by item or supported measurement, review stock activity, and set low-stock thresholds so your team can act before products run out.",
     mock: [
-      { label: "Product A", value: "248 units", tone: "ok" },
-      { label: "Product B", value: "RESTOCK SOON", tone: "warn" },
-      { label: "Product C", value: "OUT OF STOCK", tone: "danger" },
+      { label: "Long-grain rice", value: "248 units", tone: "ok" },
+      { label: "Cooking oil", value: "RESTOCK SOON", tone: "warn" },
+      { label: "Bottled water", value: "OUT OF STOCK", tone: "danger" },
     ],
   },
   {
@@ -95,9 +94,9 @@ const deepFeatures = [
     title: "Give people the access they need to do their work",
     desc: "Create individual staff accounts, manage access, review activity and receive staff reports. Keep day-to-day work moving without sharing the owner's account with the whole team.",
     mock: [
-      { label: "Team member 01", value: "ACTIVE", tone: "ok" },
-      { label: "Team member 02", value: "ACTIVE", tone: "ok" },
-      { label: "Team member 03", value: "ACCESS PAUSED", tone: "danger" },
+      { label: "Store supervisor", value: "ACTIVE", tone: "ok" },
+      { label: "Sales associate", value: "ACTIVE", tone: "ok" },
+      { label: "Cashier", value: "ACCESS PAUSED", tone: "danger" },
     ],
   },
   {
@@ -305,18 +304,18 @@ export default function HomeClient({ registrationOpen }: { registrationOpen: boo
               GARRISON MARKET
             </span>
           </div>
-          <div className="hidden lg:flex items-center gap-7">
+          <div className="hidden lg:flex items-center gap-6">
+            <Link href="#features" className="text-sm font-semibold text-[var(--text-primary)]/70 hover:text-[var(--text-primary)] transition-colors">
+              Features
+            </Link>
+            <Link href="/solutions" className="text-sm font-semibold text-[var(--text-primary)]/70 hover:text-[var(--text-primary)] transition-colors">
+              Solutions
+            </Link>
             <Link href="#plan-basic" className="text-sm font-semibold text-[var(--text-primary)]/70 hover:text-[var(--text-primary)] transition-colors">
-              Basic plan
+              Basic
             </Link>
             <Link href="#plan-premium" className="text-sm font-semibold text-[var(--text-primary)]/70 hover:text-[var(--text-primary)] transition-colors">
-              Pro plan
-            </Link>
-            <Link href="/affiliate/register" className="text-sm font-semibold text-[var(--text-primary)]/70 hover:text-[var(--text-primary)] transition-colors">
-              Become an affiliate
-            </Link>
-            <Link href="/security" className="flex items-center gap-1.5 text-sm font-semibold text-[var(--text-primary)]/70 hover:text-[var(--text-primary)] transition-colors">
-              <ShieldCheck size={14} /> Security
+              Pro
             </Link>
           </div>
           <div className="flex items-center gap-2 sm:gap-4">
@@ -341,17 +340,6 @@ export default function HomeClient({ registrationOpen }: { registrationOpen: boo
           </div>
         </div>
 
-        <div className="lg:hidden border-t border-[var(--border-subtle)]/10 bg-[var(--bg-app)]/60">
-          <div className="max-w-6xl mx-auto px-6 py-2 flex justify-center sm:justify-end">
-            <Link
-              href="/affiliate/register"
-              className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#E55345] hover:underline underline-offset-4 transition-all whitespace-nowrap"
-            >
-              <span className="sm:hidden">Become an affiliate →</span>
-              <span className="hidden sm:inline">Become an affiliate — earn commission referring businesses →</span>
-            </Link>
-          </div>
-        </div>
       </nav>
 
       {/* Hamburger menu overlay + drawer */}
@@ -400,6 +388,27 @@ export default function HomeClient({ registrationOpen }: { registrationOpen: boo
             >
               Sign in
             </Link>
+          </div>
+
+          <div>
+            <h4
+              className="text-[11px] font-black uppercase tracking-widest text-[var(--text-primary)]/40 mb-3"
+              style={{ fontFamily: "var(--font-mono)" }}
+            >
+              Explore
+            </h4>
+            <ul className="space-y-1">
+              <li>
+                <Link href="#features" onClick={() => setMenuOpen(false)} className="flex items-center justify-between py-2.5 text-sm font-semibold text-[var(--text-primary)]/80 hover:text-[#E55345] transition-colors">
+                  Features <ArrowUpRight size={14} />
+                </Link>
+              </li>
+              <li>
+                <Link href="/solutions" onClick={() => setMenuOpen(false)} className="flex items-center justify-between py-2.5 text-sm font-semibold text-[var(--text-primary)]/80 hover:text-[#E55345] transition-colors">
+                  Business solutions <ArrowUpRight size={14} />
+                </Link>
+              </li>
+            </ul>
           </div>
 
           <div>
@@ -697,6 +706,14 @@ export default function HomeClient({ registrationOpen }: { registrationOpen: boo
                   
                   <div className="bg-[var(--bg-surface)] border border-[var(--border-subtle)]/10 rounded-none p-6 shadow-2xl relative overflow-hidden group hover:border-[#E55345]/30 transition-all duration-300">
                     <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-[#E55345]/40 to-transparent animate-[scroll_4s_linear_infinite]" />
+                    <div className="mb-4 flex items-center justify-between gap-3 border-b border-[var(--border-subtle)]/10 pb-3">
+                      <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--text-primary)]/45" style={{ fontFamily: "var(--font-mono)" }}>
+                        Illustrative workspace preview
+                      </span>
+                      <span className="text-[9px] font-bold uppercase tracking-wider text-[#E55345]">
+                        Example data
+                      </span>
+                    </div>
                     <div className="space-y-3.5">
                       {f.mock.map((row) => (
                         <div
@@ -797,7 +814,7 @@ export default function HomeClient({ registrationOpen }: { registrationOpen: boo
                   Stop losing money guessing.
                 </h2>
                 <p className="text-center text-[var(--text-primary)]/50 mb-14 text-sm font-semibold uppercase tracking-wider">
-                  Cancel anytime. No card required to start.
+                  Start with a trial. Subscription rates are tailored and agreed individually before activation.
                 </p>
 
                 <div className="max-w-2xl mx-auto space-y-6">
@@ -859,10 +876,10 @@ export default function HomeClient({ registrationOpen }: { registrationOpen: boo
 
                         {isMax ? (
                           <a
-                            href="mailto:support@garrison.com"
+                            href="https://wa.me/2349067859200"
                             className="w-full flex items-center justify-center gap-2 py-4 rounded-none font-bold uppercase tracking-wider text-xs transition-all duration-300 bg-amber-500 text-[#0D1527] hover:bg-amber-400"
                           >
-                            <Mail size={14} /> Contact Us
+                            <Handshake size={14} /> Discuss Your Plan
                           </a>
                         ) : (
                           <Link
