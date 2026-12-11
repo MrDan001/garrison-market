@@ -1,0 +1,48 @@
+name: Sync dependency lockfile
+
+on:
+  push:
+    branches:
+      - main
+      - improvements/full-product-readiness
+    paths:
+      - apps/frontend/package.json
+      - .github/workflows/sync-dependency-lockfile.yml
+
+permissions:
+  contents: write
+
+jobs:
+  sync-lockfile:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the pushed branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: apps/frontend/package-lock.json
+
+      - name: Resolve dependencies and apply safe advisory fixes
+        working-directory: apps/frontend
+        env:
+          DIRECT_URL: postgresql://lockfile:lockfile@127.0.0.1:5432/lockfile
+        run: |
+          npm install
+          npm audit fix
+          npm audit
+
+      - name: Commit the synchronized lockfile
+        run: |
+          if ! git diff --quiet -- apps/frontend/package.json apps/frontend/package-lock.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add apps/frontend/package.json apps/frontend/package-lock.json
+            git commit -m "chore: sync audited dependency lockfile"
+            git push origin "HEAD:${{ github.ref }}"
+          fi
