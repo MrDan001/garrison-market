@@ -10,8 +10,12 @@ const EXPO_APK_URL =
 export async function POST(request: Request) {
   const expectedSecret = process.env.APK_MIGRATION_SECRET;
   const authorization = request.headers.get("authorization");
+  const querySecret = new URL(request.url).searchParams.get("key");
 
-  if (!expectedSecret || authorization !== `Bearer ${expectedSecret}`) {
+  if (
+    !expectedSecret ||
+    (authorization !== `Bearer ${expectedSecret}` && querySecret !== expectedSecret)
+  ) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
