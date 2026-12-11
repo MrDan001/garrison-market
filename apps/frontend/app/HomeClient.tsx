@@ -306,10 +306,10 @@ export default function HomeClient({ registrationOpen }: { registrationOpen: boo
             </span>
           </div>
           <div className="hidden lg:flex items-center gap-7">
-            <Link href="/login?plan=standard" className="text-sm font-semibold text-[var(--text-primary)]/70 hover:text-[var(--text-primary)] transition-colors">
-              Standard plan
+            <Link href="#plan-basic" className="text-sm font-semibold text-[var(--text-primary)]/70 hover:text-[var(--text-primary)] transition-colors">
+              Basic plan
             </Link>
-            <Link href="/login?plan=pro" className="text-sm font-semibold text-[var(--text-primary)]/70 hover:text-[var(--text-primary)] transition-colors">
+            <Link href="#plan-premium" className="text-sm font-semibold text-[var(--text-primary)]/70 hover:text-[var(--text-primary)] transition-colors">
               Pro plan
             </Link>
             <Link href="/affiliate/register" className="text-sm font-semibold text-[var(--text-primary)]/70 hover:text-[var(--text-primary)] transition-colors">
@@ -412,16 +412,16 @@ export default function HomeClient({ registrationOpen }: { registrationOpen: boo
             <ul className="space-y-1">
               <li>
                 <Link
-                  href="/login?plan=standard"
+                  href="#plan-basic"
                   onClick={() => setMenuOpen(false)}
                   className="flex items-center justify-between py-2.5 text-sm font-semibold text-[var(--text-primary)]/80 hover:text-[#E55345] transition-colors"
                 >
-                  Standard plan <ArrowUpRight size={14} />
+                  Basic plan <ArrowUpRight size={14} />
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/login?plan=pro"
+                  href="#plan-premium"
                   onClick={() => setMenuOpen(false)}
                   className="flex items-center justify-between py-2.5 text-sm font-semibold text-[var(--text-primary)]/80 hover:text-[#E55345] transition-colors"
                 >
@@ -820,7 +820,7 @@ export default function HomeClient({ registrationOpen }: { registrationOpen: boo
                     return (
                       <div
                         key={planId}
-                        className={`bg-[var(--bg-app)] border ${accentBorder} rounded-none relative p-6 sm:p-8 transition-colors duration-300`}
+                        id={`plan-${planId}`} className={`bg-[var(--bg-app)] border ${accentBorder} rounded-none relative p-6 sm:p-8 transition-colors duration-300`}
                       >
                         {isPopular && (
                           <span className="absolute -top-3 left-6 bg-[#E55345] text-[#F1EEE3] text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-sm shadow-md">
@@ -957,8 +957,9 @@ export default function HomeClient({ registrationOpen }: { registrationOpen: boo
             </h4>
             <ul className="space-y-3 text-[var(--text-primary)]/60 font-semibold text-xs">
               <li><Link href="/login" className="hover:text-[var(--text-primary)] transition">Sign in</Link></li>
-              <li><Link href="/login?plan=standard" className="hover:text-[var(--text-primary)] transition">Standard plan</Link></li>
-              <li><Link href="/login?plan=pro" className="hover:text-[var(--text-primary)] transition">Pro plan</Link></li>
+              <li><Link href="#plan-basic" className="hover:text-[var(--text-primary)] transition">Basic plan</Link></li>
+              <li><Link href="#plan-premium" className="hover:text-[var(--text-primary)] transition">Pro plan</Link></li>
+              <li><Link href="#plan-max" className="hover:text-[var(--text-primary)] transition">Max Package</Link></li>
               <li><Link href="/affiliate/register" className="hover:text-[var(--text-primary)] transition">Become an affiliate</Link></li>
             </ul>
           </div>
