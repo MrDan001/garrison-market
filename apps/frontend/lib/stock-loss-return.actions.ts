@@ -28,8 +28,8 @@ export async function recordStockLossAction(
     return { success: false, error: err?.message || "Your trial or subscription has ended." };
   }
 
-  const batchId = parseInt(formData.get("batchId") as string, 10);
-  const quantity = parseInt(formData.get("quantity") as string, 10);
+  const batchId = Number(formData.get("batchId"));
+  const quantity = Number(formData.get("quantity"));
   const reasonRaw = (formData.get("reason") as string) || "Other";
   const reason = (LOSS_REASONS as readonly string[]).includes(reasonRaw) ? reasonRaw : "Other";
   const note = (formData.get("note") as string) || null;
@@ -96,8 +96,8 @@ export async function recordStockReturnAction(
     return { success: false, error: err?.message || "Your trial or subscription has ended." };
   }
 
-  const batchId = parseInt(formData.get("batchId") as string, 10);
-  const quantity = parseInt(formData.get("quantity") as string, 10);
+  const batchId = Number(formData.get("batchId"));
+  const quantity = Number(formData.get("quantity"));
   const supplierName = (formData.get("supplierName") as string) || null;
   const reason = (formData.get("reason") as string) || null;
   const refundAmountRaw = String(formData.get("refundAmount") ?? "").trim();
