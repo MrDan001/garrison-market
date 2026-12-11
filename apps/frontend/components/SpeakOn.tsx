@@ -793,7 +793,10 @@ export default function SpeakOn({ role }: { role: Role }) {
     }
   }, [draft, busy, role, messages, pendingExpense, pendingDebt, pendingSale, pendingStock, pendingWastage, pendingConsignment, pendingSignOut, pendingScaleSale, pendingMixedSale, pendingBasketSale, pendingCreditSale, startListening]);
 
-  sendRef.current = send;
+  // Keep the voice-recognition callback current without mutating refs during render.
+  useEffect(() => {
+    sendRef.current = send;
+  }, [send]);
 
   return (
     <>
