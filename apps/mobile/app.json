@@ -31,7 +31,10 @@
       ]
     ],
     "extra": {
-      "apiBaseUrl": "https://www.gmstock.co"
+      "apiBaseUrl": "https://www.gmstock.co",
+      "eas": {
+        "projectId": "e745ad8d-7b1b-493f-8cfd-d0addcad7ba6"
+      }
     },
     "owner": "mifitech-team"
   }
