@@ -317,6 +317,9 @@ export default function HomeClient({ registrationOpen }: { registrationOpen: boo
             <Link href="#plan-premium" className="text-sm font-semibold text-[var(--text-primary)]/70 hover:text-[var(--text-primary)] transition-colors">
               Pro
             </Link>
+            <Link href="/download" className="text-sm font-semibold text-[var(--text-primary)]/70 hover:text-[#E55345] transition-colors">
+              Download app
+            </Link>
           </div>
           <div className="flex items-center gap-2 sm:gap-4">
             <Link href="/login" className="hidden sm:inline text-sm font-semibold text-[var(--text-primary)]/80 hover:text-[var(--text-primary)] transition-all hover:scale-105">
@@ -406,6 +409,11 @@ export default function HomeClient({ registrationOpen }: { registrationOpen: boo
               <li>
                 <Link href="/solutions" onClick={() => setMenuOpen(false)} className="flex items-center justify-between py-2.5 text-sm font-semibold text-[var(--text-primary)]/80 hover:text-[#E55345] transition-colors">
                   Business solutions <ArrowUpRight size={14} />
+                </Link>
+              </li>
+              <li>
+                <Link href="/download" onClick={() => setMenuOpen(false)} className="flex items-center justify-between py-2.5 text-sm font-semibold text-[var(--text-primary)]/80 hover:text-[#E55345] transition-colors">
+                  Download mobile app <ArrowUpRight size={14} />
                 </Link>
               </li>
             </ul>
@@ -995,6 +1003,7 @@ export default function HomeClient({ registrationOpen }: { registrationOpen: boo
             </h4>
             <ul className="space-y-3 text-[var(--text-primary)]/60 font-semibold text-xs">
               <li><Link href="/login" className="hover:text-[var(--text-primary)] transition">Sign in</Link></li>
+              <li><Link href="/download" className="hover:text-[var(--text-primary)] transition">Download mobile app</Link></li>
               <li><Link href="#plan-basic" className="hover:text-[var(--text-primary)] transition">Basic plan</Link></li>
               <li><Link href="#plan-premium" className="hover:text-[var(--text-primary)] transition">Pro plan</Link></li>
               <li><Link href="#plan-max" className="hover:text-[var(--text-primary)] transition">Max Package</Link></li>
