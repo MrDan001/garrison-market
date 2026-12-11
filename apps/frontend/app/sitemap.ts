@@ -6,6 +6,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const corePaths = [
     '',
     '/solutions',
+    '/download',
     '/solutions/inventory-management-software',
     '/solutions/stock-management-software',
     '/solutions/small-business-management-software',
