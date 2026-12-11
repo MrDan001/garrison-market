@@ -797,7 +797,7 @@ export default function HomeClient({ registrationOpen }: { registrationOpen: boo
                   Stop losing money guessing.
                 </h2>
                 <p className="text-center text-[var(--text-primary)]/50 mb-14 text-sm font-semibold uppercase tracking-wider">
-                  Cancel anytime. No card required to start.
+                  Start with a trial. Subscription rates are tailored and agreed individually before activation.
                 </p>
 
                 <div className="max-w-2xl mx-auto space-y-6">
@@ -859,10 +859,10 @@ export default function HomeClient({ registrationOpen }: { registrationOpen: boo
 
                         {isMax ? (
                           <a
-                            href="mailto:support@garrison.com"
+                            href="https://wa.me/2349067859200"
                             className="w-full flex items-center justify-center gap-2 py-4 rounded-none font-bold uppercase tracking-wider text-xs transition-all duration-300 bg-amber-500 text-[#0D1527] hover:bg-amber-400"
                           >
-                            <Mail size={14} /> Contact Us
+                            <Handshake size={14} /> Discuss Your Plan
                           </a>
                         ) : (
                           <Link
