@@ -305,18 +305,18 @@ export default function HomeClient({ registrationOpen }: { registrationOpen: boo
               GARRISON MARKET
             </span>
           </div>
-          <div className="hidden lg:flex items-center gap-7">
+          <div className="hidden lg:flex items-center gap-6">
+            <Link href="#features" className="text-sm font-semibold text-[var(--text-primary)]/70 hover:text-[var(--text-primary)] transition-colors">
+              Features
+            </Link>
+            <Link href="/solutions" className="text-sm font-semibold text-[var(--text-primary)]/70 hover:text-[var(--text-primary)] transition-colors">
+              Solutions
+            </Link>
             <Link href="#plan-basic" className="text-sm font-semibold text-[var(--text-primary)]/70 hover:text-[var(--text-primary)] transition-colors">
-              Basic plan
+              Basic
             </Link>
             <Link href="#plan-premium" className="text-sm font-semibold text-[var(--text-primary)]/70 hover:text-[var(--text-primary)] transition-colors">
-              Pro plan
-            </Link>
-            <Link href="/affiliate/register" className="text-sm font-semibold text-[var(--text-primary)]/70 hover:text-[var(--text-primary)] transition-colors">
-              Become an affiliate
-            </Link>
-            <Link href="/security" className="flex items-center gap-1.5 text-sm font-semibold text-[var(--text-primary)]/70 hover:text-[var(--text-primary)] transition-colors">
-              <ShieldCheck size={14} /> Security
+              Pro
             </Link>
           </div>
           <div className="flex items-center gap-2 sm:gap-4">
@@ -341,17 +341,6 @@ export default function HomeClient({ registrationOpen }: { registrationOpen: boo
           </div>
         </div>
 
-        <div className="lg:hidden border-t border-[var(--border-subtle)]/10 bg-[var(--bg-app)]/60">
-          <div className="max-w-6xl mx-auto px-6 py-2 flex justify-center sm:justify-end">
-            <Link
-              href="/affiliate/register"
-              className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#E55345] hover:underline underline-offset-4 transition-all whitespace-nowrap"
-            >
-              <span className="sm:hidden">Become an affiliate →</span>
-              <span className="hidden sm:inline">Become an affiliate — earn commission referring businesses →</span>
-            </Link>
-          </div>
-        </div>
       </nav>
 
       {/* Hamburger menu overlay + drawer */}
@@ -400,6 +389,27 @@ export default function HomeClient({ registrationOpen }: { registrationOpen: boo
             >
               Sign in
             </Link>
+          </div>
+
+          <div>
+            <h4
+              className="text-[11px] font-black uppercase tracking-widest text-[var(--text-primary)]/40 mb-3"
+              style={{ fontFamily: "var(--font-mono)" }}
+            >
+              Explore
+            </h4>
+            <ul className="space-y-1">
+              <li>
+                <Link href="#features" onClick={() => setMenuOpen(false)} className="flex items-center justify-between py-2.5 text-sm font-semibold text-[var(--text-primary)]/80 hover:text-[#E55345] transition-colors">
+                  Features <ArrowUpRight size={14} />
+                </Link>
+              </li>
+              <li>
+                <Link href="/solutions" onClick={() => setMenuOpen(false)} className="flex items-center justify-between py-2.5 text-sm font-semibold text-[var(--text-primary)]/80 hover:text-[#E55345] transition-colors">
+                  Business solutions <ArrowUpRight size={14} />
+                </Link>
+              </li>
+            </ul>
           </div>
 
           <div>
