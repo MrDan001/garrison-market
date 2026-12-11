@@ -341,7 +341,7 @@ export default function BillingPage() {
                 {info.payments.map((p: any) => (
                   <div key={p.id} className="flex items-center justify-between rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm">
                     <div>
-                      <p className="font-medium capitalize">{p.plan} plan</p>
+                      <p className="font-medium">{PLANS[p.plan as PlanId]?.name ?? `${p.plan} plan`}</p>
                       <p className="text-xs text-white/40">{new Date(p.createdAt).toLocaleDateString("en-NG", { day: "numeric", month: "short", year: "numeric" })}</p>
                     </div>
                     <div className="text-right">
