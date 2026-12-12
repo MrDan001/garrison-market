@@ -9,9 +9,6 @@ export const metadata: Metadata = {
   alternates: { canonical: "/download" },
 };
 
-const androidApkUrl =
-  "https://fg3uwdlr4t2605wl.public.blob.vercel-storage.com/android/garrison-market-arm64-v1.0.0.apk";
-
 export default function DownloadPage() {
   return (
     <main className="min-h-screen bg-[#0a0c12] text-[#F1EEE3] px-5 py-12 sm:py-20">
@@ -52,8 +49,8 @@ export default function DownloadPage() {
               preview build while the public release is being prepared.
             </p>
             <a
-              href={androidApkUrl}
-              download
+              href="/api/download/android"
+              download="Garrison market.apk"
               className="mt-8 inline-flex w-full sm:w-auto items-center justify-center gap-3 bg-[#E55345] px-7 py-4 text-sm font-black uppercase tracking-wider text-[#0a0c12] transition hover:bg-[#F1EEE3]"
             >
               <ArrowDownToLine size={18} /> Download Android APK
