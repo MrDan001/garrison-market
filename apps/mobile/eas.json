@@ -3,6 +3,11 @@
   "build": {
     "development": { "developmentClient": true, "distribution": "internal" },
     "preview": { "distribution": "internal", "channel": "preview" },
+    "preview-arm64": {
+      "extends": "preview",
+      "channel": "preview-arm64",
+      "env": { "GARRISON_ANDROID_COMPACT_BUILD": "1" }
+    },
     "production": { "autoIncrement": true }
   }
 }
