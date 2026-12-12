@@ -14,7 +14,7 @@
     "android": {
       "package": "com.mifitech.garrisonmarket",
       "adaptiveIcon": {
-        "backgroundColor": "#101B18",
+        "backgroundColor": "#FFFFFF",
         "foregroundImage": "./assets/android-icon-foreground.png"
       }
     },
@@ -26,7 +26,7 @@
           "image": "./assets/splash-icon.png",
           "imageWidth": 200,
           "resizeMode": "contain",
-          "backgroundColor": "#101B18"
+          "backgroundColor": "#FFFFFF"
         }
       ]
     ],
