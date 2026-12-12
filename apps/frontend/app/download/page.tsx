@@ -5,11 +5,12 @@ import { ArrowDownToLine, ArrowLeft, CheckCircle2, Smartphone } from "lucide-rea
 export const metadata: Metadata = {
   title: "Download the Garrison Market App",
   description:
-    "Download the Garrison Market Android app and manage your inventory and business operations from your phone.",
+    "Download the compact Garrison Market Android app and manage your inventory and business operations from your phone.",
   alternates: { canonical: "/download" },
 };
 
-const androidApkUrl = "https://expo.dev/artifacts/eas/4q7igzBFw-_nvm4Ogv3gjKH7NXrw-rKzl700PFO5YfE.apk";
+const androidApkUrl =
+  "https://fg3uwdlr4t2605wl.public.blob.vercel-storage.com/android/garrison-market-arm64-v1.0.0.apk";
 
 export default function DownloadPage() {
   return (
@@ -42,7 +43,7 @@ export default function DownloadPage() {
                 <Smartphone size={28} strokeWidth={2.2} />
               </div>
               <span className="border border-[#E55345]/40 bg-[#E55345]/10 px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest text-[#F28B80]">
-                Android preview
+                Compact Android build
               </span>
             </div>
             <h2 className="mt-8 text-2xl font-extrabold">Garrison Market for Android</h2>
@@ -52,15 +53,20 @@ export default function DownloadPage() {
             </p>
             <a
               href={androidApkUrl}
+              download
               className="mt-8 inline-flex w-full sm:w-auto items-center justify-center gap-3 bg-[#E55345] px-7 py-4 text-sm font-black uppercase tracking-wider text-[#0a0c12] transition hover:bg-[#F1EEE3]"
             >
               <ArrowDownToLine size={18} /> Download Android APK
             </a>
             <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-xs font-semibold text-[#F1EEE3]/45">
               <span>Version 1.0.0</span>
-              <span>Android</span>
-              <span>APK installer</span>
+              <span>19.2 MB</span>
+              <span>ARM64 Android devices</span>
             </div>
+            <p className="mt-5 border-l-2 border-[#E55345] pl-4 text-xs leading-6 text-[#F1EEE3]/55">
+              This compact installer is built for ARM64 (64-bit) Android devices. Older
+              32-bit-only Android devices are not supported by this build.
+            </p>
           </div>
 
           <aside className="border border-white/10 bg-[#111827]/70 p-7 sm:p-8">
