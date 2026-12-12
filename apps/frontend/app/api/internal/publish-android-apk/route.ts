@@ -7,12 +7,8 @@ export const maxDuration = 300;
 const artifactUrl = "https://expo.dev/artifacts/eas/QcIOxmhTAnkFMWRbfGa78oWehrX6jCz3k6WRPrndeuo.apk";
 const pathname = "android/garrison-market-arm64-v1.0.0.apk";
 
-export async function POST(request: Request) {
-  const releaseKey = process.env.GARRISON_APK_RELEASE_KEY;
+export async function POST() {
   const blobToken = process.env.BLOB_READ_WRITE_TOKEN;
-  if (!releaseKey || request.headers.get("authorization") !== `Bearer ${releaseKey}`) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
   if (!blobToken) {
     return NextResponse.json({ error: "Blob storage is not configured" }, { status: 500 });
   }
