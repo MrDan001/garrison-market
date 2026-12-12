@@ -19,6 +19,15 @@
       }
     },
     "plugins": [
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "enableMinifyInReleaseBuilds": true,
+            "enableShrinkResourcesInReleaseBuilds": true
+          }
+        }
+      ],
       "expo-secure-store",
       [
         "expo-splash-screen",
@@ -32,9 +41,7 @@
     ],
     "extra": {
       "apiBaseUrl": "https://www.gmstock.co",
-      "eas": {
-        "projectId": "e745ad8d-7b1b-493f-8cfd-d0addcad7ba6"
-      }
+      "eas": { "projectId": "e745ad8d-7b1b-493f-8cfd-d0addcad7ba6" }
     },
     "owner": "mifitech-team"
   }
