@@ -1,17 +1,12 @@
 import { put } from "@vercel/blob";
-import { NextRequest, NextResponse } from "next/server";
+import { NextResponse } from "next/server";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
 
 const sourceUrl = "https://expo.dev/artifacts/eas/4IbBzMd_GNdcCG3aY1Wed8DFJj01pMoncTF37AYYuqc.apk";
 
-export async function GET(request: NextRequest) {
-  const expected = process.env.APK_UPLOAD_ONCE_SECRET;
-  const supplied = request.nextUrl.searchParams.get("key");
-  if (!expected || !supplied || supplied !== expected) {
-    return NextResponse.json({ error: "Not found" }, { status: 404 });
-  }
+export async function GET() {
   try {
     const response = await fetch(sourceUrl, { cache: "no-store" });
     if (!response.ok) return NextResponse.json({ error: "Installer retrieval failed" }, { status: 502 });
