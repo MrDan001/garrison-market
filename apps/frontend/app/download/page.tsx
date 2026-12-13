@@ -57,7 +57,7 @@ export default function DownloadPage() {
             </a>
             <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-xs font-semibold text-[#F1EEE3]/45">
               <span>Version 1.0.0</span>
-              <span>19.2 MB</span>
+              <span>20.3 MB</span>
               <span>ARM64 Android devices</span>
             </div>
             <p className="mt-5 border-l-2 border-[#E55345] pl-4 text-xs leading-6 text-[#F1EEE3]/55">
